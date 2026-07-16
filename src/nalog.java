@@ -19,17 +19,17 @@ public class nalog {
                     break;
 
                 case "1":
-                    System.out.println("выбрали строку 1");
+                    //System.out.println("выбрали строку 1");
                     System.out.println("Введите сумму дохода: ");
                     doh+=Integer.parseInt(sc.nextLine());
                     break;
                 case "2":
-                    System.out.println("выбрали строку 2");
+                    //System.out.println("выбрали строку 2");
                     System.out.println("Введите сумму расхода: ");
                     rash+=Integer.parseInt(sc.nextLine());
                     break;
                 case "3":
-                    System.out.println("выбрали строку 3");
+                    //System.out.println("выбрали строку 3");
                     chooseTexSystem(doh,rash);
                     break;
                 default:
