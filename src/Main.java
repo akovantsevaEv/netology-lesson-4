@@ -1,16 +1,16 @@
 
 import java.util.Scanner;
 
-public class nalog {
+public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int doh = 0;
-        int rash = 0;
+        Scanner scanner = new Scanner(System.in);
+        int income = 0;
+        int expenses = 0;
         boolean isContinue = true;
 
         while (isContinue) {
             showint();
-            String operation = sc.nextLine();
+            String operation = scanner.nextLine();
 
 
             switch (operation) {
@@ -19,31 +19,29 @@ public class nalog {
                     break;
 
                 case "1":
-                    //System.out.println("выбрали строку 1");
                     System.out.println("Введите сумму дохода: ");
-                    doh+=Integer.parseInt(sc.nextLine());
+                    income+=Integer.parseInt(scanner.nextLine());
                     break;
                 case "2":
-                    //System.out.println("выбрали строку 2");
                     System.out.println("Введите сумму расхода: ");
-                    rash+=Integer.parseInt(sc.nextLine());
+                    expenses+=Integer.parseInt(scanner.nextLine());
                     break;
                 case "3":
-                    //System.out.println("выбрали строку 3");
-                    chooseTexSystem(doh,rash);
+                    chooseTexSystem(income,expenses);
                     break;
                 default:
                     System.out.println("Такой команды нет!");
             }
             }
         }
-    private static int calculateSimpleTax(int doh) {
-        int i = (6 * doh) / 100;
-        return i;
+    private static int calculateSimpleTax(int income) {
+        int tax = (6 * income) / 100;
+        return tax;
     }
 
-    private static int calculateCompleTax(int doh, int rash) {
-        int tax = 15 * (doh - rash) / 100;
+    private static int calculateCompleTax(int income, int  expenses
+    ) {
+        int tax = 15 * (income -expenses ) / 100;
         if (tax > 0) {
             return tax;
         } else {
@@ -58,9 +56,9 @@ public class nalog {
                 "3. Выбрать систему налогообложения");
     }
 
-    private static void chooseTexSystem(int doh, int rash) {
-        int tax6 = calculateSimpleTax(doh);
-        int tax15 = calculateCompleTax(doh, rash);
+    private static void chooseTexSystem(int income, int expenses) {
+        int tax6 = calculateSimpleTax(income);
+        int tax15 = calculateCompleTax(income, expenses);
         if (tax6 == tax15) {
             System.out.println("Можете выбрать любую систему налогообложения");
             System.out.printf("Ваш налог составит:%d рублей\n",tax6);
